@@ -13,50 +13,48 @@ from scipy.ndimage import gaussian_filter1d
 # ==========================================
 # 1. 初期設定とデザイン (CSS)
 # ==========================================
-# Windows標準フォントを指定（文字化け防止）
-#plt.rcParams['font.family'] = 'Meiryo'
+st.set_page_config(
+    layout="wide", 
+    page_title="Guitarist Spectrum Pro",
+    initial_sidebar_state="collapsed" # スマホで見やすいよう基本は閉じておく
+)
 
-st.set_page_config(layout="wide", page_title="Guitarist Spectrum Pro")
-
-# アプリ全体の見た目や、アップロード欄の「白枠化」などを設定
 st.markdown("""
     <style>
-    /* 全体の背景をダークに */
-    .main, .stApp { background-color: #0e1117; }
-    h1, h2, h3, h4, p, label, span, .stMarkdown { color: #ffffff !important; }
-    h1 { color: #d4af37 !important; font-family: 'Georgia', serif; } 
+    /* 🌟 左上の「＞」ボタン（サイドバー呼び出し）を目立たせる */
+    [data-testid="stSidebarCollapsedControl"] {
+        background-color: #ff4b4b !important; /* 目立つ赤色（Streamlitカラー） */
+        color: white !important;
+        border-radius: 0 10px 10px 0 !important; /* タブのような形に */
+        width: 50px !important;
+        height: 50px !important;
+        top: 20px !important;
+        left: 0px !important;
+        box-shadow: 3px 3px 10px rgba(0,0,0,0.5) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 999999;
+    }
     
-    /* 左メニュー（サイドバー）の背景を元の暗い色に戻す */
+    /* ボタンの中の矢印アイコンを白く太くする */
+    [data-testid="stSidebarCollapsedControl"] svg {
+        fill: white !important;
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    /* --- サイドバー内の視認性アップ（前回分も統合） --- */
     [data-testid="stSidebar"] {
-        background-color: #1a1a1a !important;
-        border-right: 1px solid #333;
+        background-color: #1a1c24;
     }
-    
-    /* アップロード欄を白い枠＋黒文字に強制 */
-    [data-testid="stFileUploaderDropzone"] {
-        background-color: #ffffff !important; border: 2px solid #cccccc !important; border-radius: 5px !important;
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] .stMarkdown p {
+        color: #f0f2f6 !important;
+        font-weight: 600 !important;
     }
-    [data-testid="stFileUploaderDropzone"] * { color: #000000 !important; }
-    [data-testid="stFileUploaderDropzone"] button {
-        background-color: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; 
-    }
-    [data-testid="stFileUploaderDropzone"] svg { fill: #000000 !important; }
-    
-    /* アップロードされたファイル名とサイズ表記は「白」を維持 */
-    [data-testid="stFileUploaderFile"] * { color: #ffffff !important; }
-
-    /* グラフのホバー時ツールバーなどを非表示に */
-    [data-testid="stImage"] img { pointer-events: none !important; }
-    [data-testid="stImageToolbar"] { display: none !important; }
-
-    /* ボタンのデザイン */
-    div.stButton > button {
-        background-color: #d4af37 !important; color: #1a1a1a !important; font-weight: bold; border: none;
-    }
-    div.stButton > button:hover { background-color: #ffcc00 !important; box-shadow: 0 0 15px #d4af37; }
     </style>
     """, unsafe_allow_html=True)
-
 # グラフの線の色リスト
 GUITAR_COLORS = ['#ff4b2b', '#ff9068', '#d4af37', '#00d2ff', '#92fe9d', '#8e2de2']
 
