@@ -1,0 +1,8 @@
+streamlit
+numpy
+librosa
+matplotlib
+soundfile
+scipy
+japanize-matplotlib
+setuptools
