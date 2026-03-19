@@ -16,42 +16,52 @@ from scipy.ndimage import gaussian_filter1d
 st.set_page_config(
     layout="wide", 
     page_title="Guitarist Spectrum Pro",
-    initial_sidebar_state="collapsed" # スマホで見やすいよう基本は閉じておく
+    initial_sidebar_state="collapsed" 
 )
 
 st.markdown("""
     <style>
     /* 🌟 左上の「＞」ボタン（サイドバー呼び出し）を目立たせる */
     [data-testid="stSidebarCollapsedControl"] {
-        background-color: #ff4b4b !important; /* 目立つ赤色（Streamlitカラー） */
+        background-color: #ff4b4b !important; 
         color: white !important;
-        border-radius: 0 10px 10px 0 !important; /* タブのような形に */
+        border-radius: 0 10px 10px 0 !important;
         width: 50px !important;
         height: 50px !important;
         top: 20px !important;
         left: 0px !important;
-        box-shadow: 3px 3px 10px rgba(0,0,0,0.5) !important;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.2) !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         z-index: 999999;
     }
     
-    /* ボタンの中の矢印アイコンを白く太くする */
-    [data-testid="stSidebarCollapsedControl"] svg {
-        fill: white !important;
-        width: 30px !important;
-        height: 30px !important;
+    /* 🌟 サイドバー全体を「白背景」にする */
+    [data-testid="stSidebar"] {
+        background-color: #ffffff !important;
+        border-right: 1px solid #e6e9ef;
     }
 
-    /* --- サイドバー内の視認性アップ（前回分も統合） --- */
-    [data-testid="stSidebar"] {
-        background-color: #1a1c24;
-    }
+    /* 🌟 サイドバー内の文字色を「濃いグレー」にして読みやすくする */
+    [data-testid="stSidebar"] .stText, 
     [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] .stMarkdown p {
-        color: #f0f2f6 !important;
+    [data-testid="stSidebar"] .stMarkdown p,
+    [data-testid="stSidebar"] .stWidgetLabel {
+        color: #31333F !important;
         font-weight: 600 !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* スライダーやボタンの枠線を少しハッキリさせる */
+    [data-testid="stSidebar"] .stSlider, 
+    [data-testid="stSidebar"] .stButton {
+        margin-bottom: 20px;
+    }
+
+    /* 閉じるボタン（×）の色も調整 */
+    [data-testid="stSidebar"] [data-basebutton="true"] {
+        color: #31333F !important;
     }
     </style>
     """, unsafe_allow_html=True)
